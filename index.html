@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Elevation">
+  <meta name="theme-color" content="#1f3d2b">
+  <meta name="description" content="Plan running and riding loops that maximize or minimize elevation change.">
+  <title>Elevation Maximizer</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <header id="topbar">
+    <form id="searchForm" autocomplete="off">
+      <input id="search" type="search" placeholder="Search for a start point" enterkeyhint="search" aria-label="Search for a place">
+      <ul id="searchResults" hidden></ul>
+    </form>
+    <button id="locBtn" class="round" type="button" aria-label="Use my location" title="Use my location">
+      <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <button id="layerBtn" class="round" type="button" aria-label="Switch map style" title="Switch map style">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M2 20l7-12 4 6 3-4 6 10z" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <div id="sheet">
+    <div id="grabber" aria-hidden="true"></div>
+
+    <div id="summaryBar" hidden>
+      <span id="summaryText"></span>
+      <button id="editBtn" type="button" class="link">Edit</button>
+    </div>
+
+    <section id="controls">
+      <p id="startHint" class="hint">Tap the map or use <b>◎</b> to set your start.</p>
+
+      <div class="row">
+        <label class="lbl" for="distance">Distance</label>
+        <div class="inline">
+          <input id="distance" type="number" inputmode="decimal" min="0.5" max="150" step="0.5" value="6">
+          <div class="seg small" id="unitSeg">
+            <button type="button" data-v="mi" class="on">mi</button><button type="button" data-v="km">km</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <span class="lbl">Activity</span>
+        <div class="seg" id="modeSeg">
+          <button type="button" data-v="run" class="on">Run / walk</button><button type="button" data-v="road">Road bike</button><button type="button" data-v="gravel">Gravel / MTB</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <span class="lbl">Goal</span>
+        <div class="seg" id="goalSeg">
+          <button type="button" data-v="max" class="on">⛰ Most climbing</button><button type="button" data-v="min">▁ Flattest</button>
+        </div>
+      </div>
+
+      <div class="row toggle">
+        <label for="repeats">Allow repeated loops</label>
+        <input id="repeats" type="checkbox" class="switch" checked>
+      </div>
+      <div id="repeatOpts">
+        <div class="row">
+          <label class="lbl" for="minLoop">Shortest loop to repeat</label>
+          <div class="inline">
+            <input id="minLoop" type="number" inputmode="decimal" min="0.1" step="0.25" value="1">
+            <span class="unit" id="minLoopUnit">mi</span>
+          </div>
+        </div>
+        <div class="row toggle">
+          <label for="outback">Allow out-and-back repeats</label>
+          <input id="outback" type="checkbox" class="switch">
+        </div>
+      </div>
+
+      <button id="goBtn" type="button" class="primary">Find routes</button>
+    </section>
+
+    <section id="status" hidden>
+      <div class="bar"><div id="barFill"></div></div>
+      <p id="statusMsg">Working…</p>
+      <button id="cancelBtn" type="button" class="link">Cancel</button>
+    </section>
+
+    <section id="results" hidden>
+      <div id="routeList"></div>
+      <p class="foot">Elevation: AWS Terrain Tiles (USGS 3DEP and others). Paths: © OpenStreetMap contributors. Check routes before you go — data can be wrong about access and surfaces.</p>
+    </section>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
